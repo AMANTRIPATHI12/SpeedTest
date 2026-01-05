@@ -1,0 +1,342 @@
+/* =====================
+   Global Reset & Theme
+===================== */
+* {
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-main: #020617;
+  --bg-card: rgba(8, 12, 28, 0.92);
+  --bg-soft: rgba(15, 23, 42, 0.55);
+
+  --border-soft: rgba(148, 163, 184, 0.12);
+  --border-accent: rgba(59, 130, 246, 0.35);
+
+  --text-main: #f8fafc;
+  --text-muted: #9ca3af;
+
+  --blue-main: #3b82f6;
+  --blue-soft: #60a5fa;
+  --blue-dark: #1d4ed8;
+}
+
+/* =====================
+   Body Background
+===================== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(800px 400px at 50% -10%, rgba(59,130,246,0.18), transparent),
+    radial-gradient(600px 300px at 90% 10%, rgba(37,99,235,0.12), transparent),
+    #020617;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  padding: 20px;
+}
+
+/* =====================
+   App Container
+===================== */
+.app {
+  width: 440px;
+  max-width: 95vw;
+  padding: 34px 32px;
+  background: var(--bg-card);
+  border-radius: 28px;
+  border: 1px solid var(--border-soft);
+
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  backdrop-filter: blur(18px);
+  position: relative;
+}
+
+/* Subtle top glow */
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(59,130,246,0.15), transparent 40%);
+  pointer-events: none;
+}
+
+/* =====================
+   Header
+===================== */
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+h1 i {
+  color: var(--blue-main);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* =====================
+   Speedometer
+===================== */
+.speedometer {
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.speedometer-circle {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto;
+  position: relative;
+}
+
+svg {
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 24px rgba(59,130,246,0.35));
+}
+
+circle {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+circle.bg {
+  stroke: rgba(148, 163, 184, 0.15);
+}
+
+circle.progress {
+  stroke: url(#progressGradient);
+  stroke-dasharray: 659;
+  stroke-dashoffset: 659;
+  transition: stroke-dashoffset 0.8s cubic-bezier(.4,0,.2,1);
+}
+
+.speed-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.speed-text span {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, #93c5fd, #3b82f6, #1d4ed8);
+  -webkit-text-fill-color: transparent;
+}
+
+.speed-text small {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.speed-label {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* =====================
+   Stats Cards
+===================== */
+.stats {
+  display: flex;
+  gap: 14px;
+  margin: 34px 0;
+}
+
+.stat {
+  flex: 1;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 18px 14px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+  box-shadow: 0 12px 30px rgba(59,130,246,0.15);
+}
+
+.stat-icon {
+  font-size: 20px;
+  color: var(--blue-main);
+  margin-bottom: 10px;
+}
+
+.stat p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat h2 {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* =====================
+   Progress Bar
+===================== */
+.progress-container {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.15);
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--blue-main),
+    var(--blue-soft),
+    var(--blue-main)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+  transition: width 0.4s ease;
+}
+
+@keyframes shimmer {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+
+/* =====================
+   Button
+===================== */
+button {
+  width: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6,
+    #60a5fa
+  );
+
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  box-shadow:
+    0 10px 30px rgba(59,130,246,0.35);
+
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(59,130,246,0.5);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =====================
+   Status & History
+===================== */
+.status-container {
+  margin-top: 26px;
+}
+
+.status {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.test-history h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+#lastTestInfo {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* =====================
+   Mobile
+===================== */
+@media (max-width: 480px) {
+  .stats {
+    flex-direction: column;
+  }
+
+  .speed-text span {
+    font-size: 46px;
+  }
+
+  .speedometer-circle {
+    width: 200px;
+    height: 200px;
+  }
+
+  svg {
+    width: 200px;
+    height: 200px;
+  }
+}

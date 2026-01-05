@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Internet Speed Test</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="app" role="main" aria-label="Internet Speed Test Application">
+    <div class="header">
+      <h1><i class="fas fa-wifi" aria-hidden="true"></i> Internet Speed Test</h1>
+      <p class="subtitle">Measure your connection's download, upload, and ping in real-time</p>
+    </div>
+
+    <!-- Speedometer -->
+    <div class="speedometer" role="img" aria-label="Speedometer showing current download speed">
+      <div class="speedometer-circle">
+        <svg width="240" height="240" viewBox="0 0 240 240">
+          <defs>
+            <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#60a5fa;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <circle class="bg" cx="120" cy="120" r="105" />
+          <circle class="progress" cx="120" cy="120" r="105" />
+        </svg>
+        <div class="speed-text">
+          <span id="mainSpeed" aria-live="polite">0</span>
+          <small>Mbps</small>
+        </div>
+      </div>
+      <div class="speed-label" id="speedLabel" aria-live="polite">Idle</div>
+    </div>
+
+    <!-- Results -->
+    <div class="stats" role="region" aria-label="Speed test statistics">
+      <div class="stat" role="article">
+        <div class="stat-icon">
+          <i class="fas fa-bolt" aria-hidden="true"></i>
+        </div>
+        <p>Latency</p>
+        <h2 id="ping" aria-live="polite">-- ms</h2>
+      </div>
+      <div class="stat" role="article">
+        <div class="stat-icon">
+          <i class="fas fa-download" aria-hidden="true"></i>
+        </div>
+        <p>Download</p>
+        <h2 id="download" aria-live="polite">-- Mbps</h2>
+      </div>
+      <div class="stat" role="article">
+        <div class="stat-icon">
+          <i class="fas fa-upload" aria-hidden="true"></i>
+        </div>
+        <p>Upload</p>
+        <h2 id="upload" aria-live="polite">-- Mbps</h2>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Test progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <button id="startBtn" onclick="startTest()" aria-label="Start speed test">
+      <span class="btn-text">Start Test</span>
+      <span class="btn-icon"><i class="fas fa-play" aria-hidden="true"></i></span>
+    </button>
+
+    <div class="status-container" role="status" aria-live="polite">
+      <p class="status" id="statusText">Ready to test your connection</p>
+      <div class="test-history">
+        <h3><i class="fas fa-history" aria-hidden="true"></i> Recent Results</h3>
+        <div id="lastTestInfo" role="log">No tests completed yet</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
